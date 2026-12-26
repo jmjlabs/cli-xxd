@@ -25,7 +25,11 @@ impl Default for DumpOptions {
 }
 
 /// Formats binary bytes as canonical xxd hex dump (or plain continuous hex with -p).
-pub fn hex_dump<R: Read, W: Write>(mut reader: R, writer: &mut W, opts: DumpOptions) -> io::Result<()> {
+pub fn hex_dump<R: Read, W: Write>(
+    mut reader: R,
+    writer: &mut W,
+    opts: DumpOptions,
+) -> io::Result<()> {
     let cols = opts.cols.max(1);
     let group = opts.group_size.max(1);
 
@@ -66,7 +70,11 @@ pub fn hex_dump<R: Read, W: Write>(mut reader: R, writer: &mut W, opts: DumpOpti
             }
             write!(writer, " ")?;
             for &b in &buf[..n] {
-                let ch = if (0x20..=0x7E).contains(&b) { b as char } else { '.' };
+                let ch = if (0x20..=0x7E).contains(&b) {
+                    b as char
+                } else {
+                    '.'
+                };
                 write!(writer, "{ch}")?;
             }
             writeln!(writer)?;
@@ -91,7 +99,11 @@ fn read_full<R: Read>(reader: &mut R, buf: &mut [u8]) -> io::Result<usize> {
 }
 
 /// Reverses a canonical or plain xxd hex dump back into raw binary bytes.
-pub fn hex_revert<R: BufRead, W: Write>(mut reader: R, writer: &mut W, plain: bool) -> io::Result<()> {
+pub fn hex_revert<R: BufRead, W: Write>(
+    mut reader: R,
+    writer: &mut W,
+    plain: bool,
+) -> io::Result<()> {
     let mut line = String::new();
     let mut out = Vec::new();
 
@@ -110,11 +122,7 @@ pub fn hex_revert<R: BufRead, W: Write>(mut reader: R, writer: &mut W, plain: bo
             trimmed
         } else if let Some((_, after_colon)) = trimmed.split_once(':') {
             // Canonical xxd separates the hex columns from the ASCII preview by two spaces.
-            after_colon
-                .trim_start()
-                .split("  ")
-                .next()
-                .unwrap_or("")
+            after_colon.trim_start().split("  ").next().unwrap_or("")
         } else {
             trimmed
         };
@@ -164,7 +172,10 @@ mod tests {
         hex_dump(
             Cursor::new(payload),
             &mut plain_dump,
-            DumpOptions { plain: true, ..Default::default() },
+            DumpOptions {
+                plain: true,
+                ..Default::default()
+            },
         )
         .unwrap();
         let mut plain_restored = Vec::new();

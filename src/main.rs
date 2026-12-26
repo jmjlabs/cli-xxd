@@ -6,7 +6,11 @@ use clap::Parser;
 use cli_xxd::{DumpOptions, hex_dump, hex_revert};
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-xxd", version, about = "Create a hex dump or reverse a hex dump back into binary")]
+#[command(
+    name = "cli-xxd",
+    version,
+    about = "Create a hex dump or reverse a hex dump back into binary"
+)]
 struct Cli {
     /// Format COLS octets per line
     #[arg(short = 'c', long = "cols", default_value_t = 16)]

@@ -1,5 +1,8 @@
 use std::io::{self, BufRead, Read, Write};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 #[derive(Debug, Clone, Copy)]
 pub struct DumpOptions {
     pub cols: usize,

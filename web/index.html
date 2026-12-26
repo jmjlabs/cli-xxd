@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-xxd — Canonical Hex Dumper & Reverse Patcher | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly)</div>
+      <h1>cli-xxd</h1>
+      <p class="subtitle">Formats arbitrary text or uploaded binary files as canonical <code>xxd</code> hex dumps with ASCII sidebar, plain continuous hex (<code>-p</code>), or reverse conversion (<code>-r</code>).</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Input &amp; Options</span><span>Hex / Binary</span></div>
+      <div class="preset-bar">
+        <button type="button" data-preset="text">Hello Text</button>
+        <button type="button" data-preset="binary">Binary Header</button>
+        <label class="file-btn" for="fileInput">Upload File</label>
+        <input id="fileInput" type="file" hidden />
+      </div>
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="colsInput">Columns (-c)</label>
+          <input id="colsInput" type="number" min="1" max="32" value="16" />
+        </div>
+        <div class="field-group">
+          <label for="groupInput">Group Size (-g)</label>
+          <input id="groupInput" type="number" min="1" max="16" value="2" />
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="flags-row">
+          <label class="flag-chip"><input type="checkbox" id="flagP" /> -p plain hex</label>
+          <label class="flag-chip"><input type="checkbox" id="flagR" /> -r reverse hex</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="inputText">stdin Content</label>
+        <textarea id="inputText" spellcheck="false">Hello, cli-xxd from Rust WASM!
+</textarea>
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Run cli-xxd</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>Hex Output</span><span id="cmdBadge">cli-xxd</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-xxd">github.com/jmjlabs/cli-xxd</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

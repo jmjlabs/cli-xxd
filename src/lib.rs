@@ -58,9 +58,9 @@ pub fn hex_dump<R: Read, W: Write>(
             writeln!(writer)?;
         } else {
             write!(writer, "{offset:08x}: ")?;
-            for i in 0..cols {
+            for (i, &byte) in buf.iter().enumerate().take(cols) {
                 if i < n {
-                    write!(writer, "{:02x}", buf[i])?;
+                    write!(writer, "{byte:02x}")?;
                 } else {
                     write!(writer, "  ")?;
                 }
@@ -133,7 +133,7 @@ pub fn hex_revert<R: BufRead, W: Write>(
             .map(hex_val)
             .collect();
 
-        for pair in nibbles.chunks_exact(2) {
+        for pair in nibbles.as_chunks::<2>().0 {
             out.push((pair[0] << 4) | pair[1]);
         }
     }
